@@ -1,6 +1,6 @@
 /// 1.
 
-function swap<A, B>(first: A, second: B): (A | B)[] {
+function swap<A, B>(first: A, second: B): [B, A] {
   return [second, first];
 }
 
@@ -51,7 +51,7 @@ console.log(" ");
 
 /// 4.
 
-function transformArray<A, B>(array: A[], callback: (item: A) => B): (A | B)[] {
+function transformArray<A, B>(array: A[], callback: (item: A) => B): B[] {
   return array.map(callback);
 }
 const numbers = [1, 2, 3];
@@ -72,8 +72,18 @@ console.log(" ");
 
 /// 5.
 
-function zipArrays<A, B>(firstArr: A[], secondArr: B[]): [A, B] {
+function zipArrays<A, B>(firstArr: A[], secondArr: B[]): [A, B][] {
+  const minLength: number = Math.min(firstArr.length, secondArr.length);
 
+  const result: [A, B][] = [];
+
+  for (let i: number = 0; i < minLength; i++) {
+    const firstItem: A = firstArr[i];
+    const secondItem: B = secondArr[i];
+    result.push([firstItem, secondItem]);
+  }
+
+  return result;
 }
 
 const names2 = ["Anna", "Erik", "Sara"];
