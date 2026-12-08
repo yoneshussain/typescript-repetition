@@ -165,7 +165,7 @@ console.log(" ");
 ////// 5.
 
 interface PaginatedResult<T> {
-  items: T;
+  items: T[];
   currentPage: number;
   pageSize: number;
   totalItems: number;
@@ -178,9 +178,9 @@ function paginate<T>(
   array: T[],
   page: number,
   pageSize: number,
-): PaginatedResult<T[]> {
+): PaginatedResult<T> {
   const totPages: number = Math.ceil(array.length / pageSize);
-  const startIndex = page === 1 ? 0 : page >= 2 ? pageSize : 0;
+  const startIndex = page === 1 ? 0 : page >= 2 ? (page - 1) * pageSize : 0;
   const endIndex = startIndex + pageSize;
   const slicedArray = array.slice(startIndex, endIndex);
 
