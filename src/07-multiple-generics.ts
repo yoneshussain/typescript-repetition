@@ -54,7 +54,7 @@ console.log(" ");
 function transformArray<A, B>(array: A[], callback: (item: A) => B): B[] {
   return array.map(callback);
 }
-const numbers = [1, 2, 3];
+// const numbers = [1, 2, 3];
 
 const strings = transformArray(numbers, (number) => number.toString());
 

@@ -5,5 +5,6 @@
 // import "./05-utmaningar";
 // import "./06-generics";
 // import "./07-multiple-generics";
-import "./08-generic-constraints";
+// import "./08-generic-constraints";
+import "./09-generic-interfaces";
 console.log("övningarna har körts");
