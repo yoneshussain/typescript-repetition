@@ -3,9 +3,14 @@
   "version": "1.0.0",
   "private": true,
   "scripts": {
-    "dev": "tsc && node dist/index.js",
+    "dev": "vite --open",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
     "check": "tsc --noEmit",
-    "watch": "tsc --watch"
+    "check:watch": "tsc --noEmit --watch"
   },
-  "devDependencies": { "typescript": "~5.9.3" }
+  "devDependencies": {
+    "typescript": "~5.9.3",
+    "vite": "^8.4.2"
+  }
 }
