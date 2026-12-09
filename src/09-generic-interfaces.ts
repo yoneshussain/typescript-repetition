@@ -115,7 +115,7 @@ interface User {
   age: number;
 }
 
-interface Product {
+interface Product2 {
   id: number;
   name: string;
   price: number;

@@ -56,7 +56,7 @@ interface User {
   age: number;
 }
 
-interface Product {
+interface Product5 {
   id: number;
   name: string;
   price: number;
@@ -67,7 +67,7 @@ const users: User[] = [
   { id: 2, name: "Erik", age: 25 },
 ];
 
-const products: Product[] = [
+const products5: Product5[] = [
   { id: 10, name: "MacBook", price: 15000 },
   { id: 20, name: "iPhone", price: 10000 },
 ];
