@@ -7,5 +7,6 @@
 // import "./07-multiple-generics";
 // import "./08-generic-constraints";
 // import "./09-generic-interfaces";
-import "./10-utility-types";
+// import "./10-utility-types";
+import "./11-runtime-validation";
 console.log("övningarna har körts");
