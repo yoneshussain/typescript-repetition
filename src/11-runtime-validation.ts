@@ -226,9 +226,11 @@ function parseUsers(data: unknown): User[] {
 }
 
 console.log(
-  parseUsers({
-    username: "Anna",
-    age: 22,
-    active: true,
-  }),
+  parseUsers([
+    {
+      username: "Anna",
+      age: 22,
+      active: true,
+    },
+  ]),
 );
