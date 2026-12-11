@@ -1,4 +1,4 @@
-import { string, z } from "zod";
+import { number, z } from "zod";
 
 interface Product {
   id: number;
@@ -141,5 +141,25 @@ try {
 
 console.log(" ");
 
+///// 5.
 
-///// 5. 
+const ProductSchema = z.object({
+  id: z.number().int().positive(),
+  name: z.string().min(1),
+  price: z.number().int().nonnegative(),
+});
+
+type ZodProduct = z.infer<typeof ProductSchema>;
+
+const ProductArraySchema = z.array(ProductSchema);
+
+function parseProductsWithZod(value: unknown): ZodProduct[] | undefined {
+  try {
+    return ProductArraySchema.parse(value);
+  } catch (error) {
+    throw new Error("Något gick fel");
+  }
+}
+
+const result = ProductSchema.safeParse(invalidProduct);
+
