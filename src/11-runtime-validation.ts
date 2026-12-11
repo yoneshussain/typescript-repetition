@@ -153,13 +153,82 @@ type ZodProduct = z.infer<typeof ProductSchema>;
 
 const ProductArraySchema = z.array(ProductSchema);
 
-function parseProductsWithZod(value: unknown): ZodProduct[] | undefined {
-  try {
-    return ProductArraySchema.parse(value);
-  } catch (error) {
-    throw new Error("Något gick fel");
-  }
+function parseProductsWithZod(value: unknown): ZodProduct[] {
+  return ProductArraySchema.parse(value);
 }
 
-const result = ProductSchema.safeParse(invalidProduct);
+const result = ProductSchema.safeParse(parseProductsWithZod);
 
+if (result.success) {
+  console.log(result.data);
+} else {
+  console.log(result.error);
+}
+
+console.log(" ");
+
+///////// 6.
+
+const NameSchema = z.string().min(3);
+
+console.log(NameSchema.safeParse("Anna"));
+console.log(NameSchema.safeParse("An"));
+console.log(NameSchema.safeParse(2));
+
+console.log(" ");
+
+////////// 7.
+
+const UserSchema = z.object({
+  username: z.string().min(3),
+  age: z.number().int().positive(),
+  active: z.boolean(),
+});
+
+type User = z.infer<typeof UserSchema>;
+
+const user: unknown = {
+  username: "Anna",
+  age: 22,
+  active: true,
+};
+
+// const resultat = UserSchema.safeParse(user);
+
+// if (resultat.success) {
+//   console.log(resultat.data.username);
+// } else {
+//   console.log(resultat.error);
+// }
+
+function greetUser(user: User): string {
+  const resultat = UserSchema.safeParse(user);
+  return resultat.success ? `Hello ${resultat.data.username}` : "Invalid user";
+}
+
+console.log(
+  greetUser({
+    username: "Anna",
+    age: 22,
+    active: true,
+  }),
+);
+
+const ArrayScheme = z.array(UserSchema);
+
+function parseUsers(data: unknown): User[] {
+  const resultaten = ArrayScheme.safeParse(data);
+  if (!resultaten.success) {
+    throw new Error("Invalid data");
+  }
+
+  return resultaten.data;
+}
+
+console.log(
+  parseUsers({
+    username: "Anna",
+    age: 22,
+    active: true,
+  }),
+);
